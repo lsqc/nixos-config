@@ -9,9 +9,10 @@
     ../pcscd.nix
     ../console.nix
 
+    ./btrfs.nix
+    ./doas.nix
     ./emoji.nix
     ./emulation.nix
-    ./btrfs.nix
     ./fonts.nix
   ];
 
