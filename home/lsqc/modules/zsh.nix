@@ -67,6 +67,7 @@
         vi = editor-cmd;
         vim = editor-cmd;
         nvim = editor-cmd;
+        x = editor-cmd;
 
         jj = "${lib.getExe pkgs.just}";
 
