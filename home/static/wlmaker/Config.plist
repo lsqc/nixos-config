@@ -66,8 +66,8 @@
         "Alt+Tab" = TaskNext;
         "Shift+Alt+ISO_Left_Tab" = TaskPrevious;
 
-        "Ctrl+Alt+Left" = WorkspacePrevious;
-        "Ctrl+Alt+Right" = WorkspaceNext;
+        "Logo+J" = WorkspacePrevious;
+        "Logo+K" = WorkspaceNext;
 
         "Alt+Up" = WindowRaise;
         "Alt+Down" = WindowLower;
