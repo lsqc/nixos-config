@@ -17,6 +17,7 @@ let
     };
     twinkpad = {
       internal = "LVDS-1";
+      external = "VGA-1";
     };
   };
 in
@@ -52,7 +53,7 @@ in
             refresh = 164.998993;
           };
           scale = 1;
-          focus-at-startup = true;
+          focus-at-startup = config.host == "antlia";
           position = {
             x = 0;
             y = 0;
@@ -88,13 +89,18 @@ in
 
         "${screens.twinkpad.internal}" = {
           scale = 1;
-          focus-at-startup = true;
+          # focus-at-startup = true;
+        };
+
+        "${screens.twinkpad.external}" = {
+          scale = 1;
+          focus-at-startup = (config.host == "t420" || config.host == "t430");
         };
       };
       workspaces =
         let
           main-screen =
-            if config.host == "antlia" then "${screens.main.center}" else "${screens.twinkpad.internal}";
+            if config.host == "antlia" then "${screens.main.center}" else "${screens.twinkpad.external}";
         in
         {
           "1" = {
@@ -104,7 +110,9 @@ in
             open-on-output = "${main-screen}";
           };
           "F" = {
-            open-on-output = "${screens.main.right}";
+            open-on-output = "${
+              if config.host == "antlia" then screens.main.right else screens.twinkpad.internal
+            }";
           };
           "6" = {
             open-on-output = "${main-screen}";
@@ -113,13 +121,17 @@ in
             open-on-output = "${screens.main.center}";
           };
           "9" = {
-            open-on-output = "${screens.main.right}";
+            open-on-output = "${
+              if config.host == "antlia" then screens.main.right else screens.twinkpad.internal
+            }";
           };
           "0" = {
-            open-on-output = "${screens.main.right}";
+            open-on-output = "${
+              if config.host == "antlia" then screens.main.right else screens.twinkpad.internal
+            }";
           };
           "!" = {
-            open-on-output = "${main-screen}";
+            open-on-output = "${if config.host == "antlia" then main-screen else screens.twinkpad.internal}";
           };
         };
 
