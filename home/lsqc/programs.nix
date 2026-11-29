@@ -27,7 +27,7 @@ let
     clang
     whois
     killall
-    yt-dlp
+    # yt-dlp --> broken: (rusty-v8-150.4.0 build failure)
     usbutils
     fzf
     just
