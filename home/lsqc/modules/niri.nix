@@ -90,11 +90,19 @@ in
         "${screens.twinkpad.internal}" = {
           scale = 1;
           # focus-at-startup = true;
+          position = {
+            x = 0;
+            y = 0;
+          };
         };
 
         "${screens.twinkpad.external}" = {
           scale = 1;
           focus-at-startup = (config.host == "t420" || config.host == "t430");
+          position = {
+            x = 1600;
+            y = 0;
+          };
         };
       };
       workspaces =
@@ -208,15 +216,21 @@ in
           "Mod+J".action = actions.focus-window-or-workspace-down;
           "Mod+K".action = actions.focus-window-or-workspace-up;
 
+          # move workspaces
+          "Mod+Shift+H".action = actions.move-workspace-to-monitor-left;
+          "Mod+Shift+J".action = actions.move-workspace-to-monitor-down;
+          "Mod+Shift+K".action = actions.move-workspace-to-monitor-up;
+          "Mod+Shift+L".action = actions.move-workspace-to-monitor-right;
+
           "Mod+C".action = actions.center-visible-columns;
 
           "Mod+Home".action = actions.focus-column-first;
           "Mod+End".action = actions.focus-column-last;
 
-          "Mod+Shift+H".action = actions.move-column-left;
-          "Mod+Shift+L".action = actions.move-column-right;
-          "Mod+Shift+K".action = actions.move-column-to-workspace-up;
-          "Mod+Shift+J".action = actions.move-column-to-workspace-down;
+          # "Mod+Shift+H".action = actions.move-column-left;
+          # "Mod+Shift+L".action = actions.move-column-right;
+          # "Mod+Shift+K".action = actions.move-column-to-workspace-up;
+          # "Mod+Shift+J".action = actions.move-column-to-workspace-down;
           "Mod+Shift+Space".action = actions.toggle-window-floating;
 
           "Mod+F".action = actions.maximize-column;
