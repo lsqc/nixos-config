@@ -2,7 +2,8 @@ hostname := `hostname`
 user := `whoami`
 
 default:
-    @just --choose
+    #@just --choose
+    nh os switch . -H {{hostname}}
 
 rebuild:
     nh os switch . -H {{hostname}}
