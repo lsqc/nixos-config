@@ -66,7 +66,7 @@
       telegram-desktop
       signal-desktop
       thunderbird
-      pidgin
+      # pidgin -> removed because of gtk2  dependency
 
       prusa-slicer
       tor-browser
