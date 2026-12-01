@@ -1,15 +1,17 @@
 {
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    wlmaker.url = "git+https://git.nya.vodka/lsqc/wlmaker-flake?ref=trunk";
+    yuuri-nix.url = "git+https://git.nya.vodka/lsqc/yuuri-nix?ref=trunk";
+    kirikae.url = "git+https://git.sr.ht/~xqtc/kirikae";
+    disko.url = "github:nix-community/disko";
 
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-
-    disko.url = "github:nix-community/disko";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -33,49 +35,42 @@
 
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
-
-    kirikae.url = "git+https://git.sr.ht/~xqtc/kirikae";
 
     nixos-hardware = {
       url = "github:nixos/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    wlmaker.url = "git+https://git.nya.vodka/lsqc/wlmaker-flake?ref=trunk";
-    yuuri-nix.url = "git+https://git.nya.vodka/lsqc/yuuri-nix?ref=trunk";
-
     aerothemeplasma-nix = {
       url = "github:nyakase/aerothemeplasma-nix/26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
 
   outputs =
     {
       self,
-      nixpkgs,
+      nixpkgs-stable,
       nixpkgs-unstable,
       home-manager,
       nix-index-database,
-      niri,
       disko,
       agenix,
       helium,
-      kirikae,
-      wlmaker,
       ...
     }@inputs:
 
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs-unstable { inherit system; };
       hosts = [
         "antlia"
         "t420"
         "t430"
       ];
+      unstable = import nixpkgs-unstable { inherit system; };
+      stable = import nixpkgs-stable { inherit system; };
 
       user = {
         name = "lsqc";
@@ -87,9 +82,12 @@
         disko.nixosModules.disko
         agenix.nixosModules.default
 
+        stableOverlayModule
+
         ./common
       ];
-      commonHomeModules = [
+
+      commonHomeModules = with inputs; [
         {
           _module.args.inputs = inputs;
         }
@@ -105,17 +103,31 @@
         antlia = [ inputs.aerothemeplasma-nix.nixosModules.aerothemeplasma-nix ];
       };
 
-      homeModules = host: commonHomeModules ++ [ { host = nixpkgs.lib.mkForce host; } ];
+      stableOverlayModule = {
+        nixpkgs.overlays = [
+          (final: prev: {
+            stable = import nixpkgs-stable {
+              inherit (prev.stdenv.hostPlatform) system;
+              config = prev.config;
+            };
+          })
+        ];
+      };
+
+      homeModules = host: commonHomeModules ++ [ { host = unstable.lib.mkForce host; } ];
     in
     {
-      nixosConfigurations = nixpkgs.lib.genAttrs hosts (
+      nixosConfigurations = nixpkgs-unstable.lib.genAttrs hosts (
         host:
-        nixpkgs.lib.nixosSystem {
+        nixpkgs-unstable.lib.nixosSystem {
           inherit system;
+
           specialArgs = {
             inherit user;
             inherit inputs;
+            inherit host;
           };
+
           modules =
             commonModules
             ++ (hostModules.${host} or [ ])
@@ -137,29 +149,6 @@
               }
             ];
         }
-      );
-
-      homeConfigurations = builtins.listToAttrs (
-        map (
-          host:
-          nixpkgs.lib.nameValuePair "${user.name}@${host}" (
-            home-manager.lib.homeManagerConfiguration {
-              inherit pkgs;
-              extraSpecialArgs = {
-                inherit user;
-                inherit inputs;
-                theme-settings = import ./home/lsqc/theme-settings.nix;
-                # inherit host;
-              };
-              modules = homeModules host;
-              # modules = commonHomeModules ++ [
-              #   {
-              #     host = nixpkgs.lib.mkForce host;
-              #   }
-              # ];
-            }
-          )
-        ) hosts
       );
     };
 }
