@@ -70,7 +70,7 @@
         "t430"
       ];
       unstable = import nixpkgs-unstable { inherit system; };
-      stable = import nixpkgs-stable { inherit system; };
+      # stable = import nixpkgs-stable { inherit system; };
 
       user = {
         name = "lsqc";
@@ -117,9 +117,9 @@
       homeModules = host: commonHomeModules ++ [ { host = unstable.lib.mkForce host; } ];
     in
     {
-      nixosConfigurations = nixpkgs-unstable.lib.genAttrs hosts (
+      nixosConfigurations = nixpkgs-stable.lib.genAttrs hosts (
         host:
-        nixpkgs-unstable.lib.nixosSystem {
+        nixpkgs-stable.lib.nixosSystem {
           inherit system;
 
           specialArgs = {
