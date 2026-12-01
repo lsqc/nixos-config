@@ -64,6 +64,7 @@ let
     steam
     jameica
     ghidra
+    kicad
   ];
 in
 {
