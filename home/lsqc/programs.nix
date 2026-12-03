@@ -40,8 +40,6 @@ let
     wl-mirror
     wl-clipboard
     wlr-randr
-    # hyfetch
-    microfetch
 
     scrcpy
     openvpn
