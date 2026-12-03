@@ -16,7 +16,7 @@
   home = {
     username = "${user.name}";
     homeDirectory = "/home/${user.name}";
-    stateVersion = "26.11";
+    stateVersion = "27.05";
   };
 
   theme = import ./theme-settings.nix;
