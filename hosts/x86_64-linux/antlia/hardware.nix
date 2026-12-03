@@ -1,4 +1,5 @@
 {
+  pkgs,
   config,
   lib,
   modulesPath,
@@ -34,6 +35,7 @@
       kernelModules = [ ];
     };
 
+    kernelPackages = pkgs.linuxPackages_zen;
     kernelModules = [ "kvm-intel" ];
     extraModulePackages = [ ];
   };
