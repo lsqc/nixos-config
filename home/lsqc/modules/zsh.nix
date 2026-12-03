@@ -82,11 +82,12 @@
 
         cd = "z";
 
-        traceroute = "mtr";
+        traceroute = "${lib.getExe pkgs.mtr}";
         neofetch = "${lib.getExe pkgs.fastfetch}";
         clipboard = "wl-copy";
         nd = "nix develop";
         psh = "nix-shell -p";
+        sudo = "doas";
 
         clock = "${lib.getExe pkgs.clock-rs}";
         df = "${lib.getExe pkgs.duf}";
