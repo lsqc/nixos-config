@@ -83,7 +83,7 @@
         cd = "z";
 
         traceroute = "mtr";
-        neofetch = "${lib.getExe pkgs.microfetch}";
+        neofetch = "${lib.getExe pkgs.fastfetch}";
         clipboard = "wl-copy";
         nd = "nix develop";
         psh = "nix-shell -p";
