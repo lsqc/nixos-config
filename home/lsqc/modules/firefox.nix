@@ -142,7 +142,7 @@ in
                   }
                   {
                     name = "Grafana";
-                    url = "${inputs.yuuri-nix.nixosConfigurations.prometheus.config.services.grafana.settings.server.root_url
+                    url = "${inputs.yuuri-nix.nixosConfigurations.monitoring.config.services.grafana.settings.server.root_url
                     }";
                   }
                   {
