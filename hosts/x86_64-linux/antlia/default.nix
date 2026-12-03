@@ -12,6 +12,7 @@
     ./networking.nix
     ./nvidia.nix
     ./pcscd.nix
+    ./hardware.nix
     ./printing.nix
     ./programs.nix
     ./tailscale.nix

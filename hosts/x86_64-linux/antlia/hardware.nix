@@ -23,6 +23,7 @@
   boot = {
 
     initrd = {
+      kernelModules = [ ];
       availableKernelModules = [
         "xhci_pci"
         "ahci"
@@ -32,12 +33,10 @@
         "sd_mod"
       ];
 
-      kernelModules = [ ];
     };
 
     kernelPackages = pkgs.linuxPackages_zen;
     kernelModules = [ "kvm-intel" ];
     extraModulePackages = [ ];
   };
-
 }
