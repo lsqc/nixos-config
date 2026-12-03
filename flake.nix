@@ -1,7 +1,7 @@
 {
 
   inputs = {
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     wlmaker.url = "git+https://git.nya.vodka/lsqc/wlmaker-flake?ref=trunk";
     yuuri-nix.url = "git+https://git.nya.vodka/lsqc/yuuri-nix?ref=trunk";
@@ -117,9 +117,9 @@
       homeModules = host: commonHomeModules ++ [ { host = unstable.lib.mkForce host; } ];
     in
     {
-      nixosConfigurations = nixpkgs-stable.lib.genAttrs hosts (
+      nixosConfigurations = nixpkgs-unstable.lib.genAttrs hosts (
         host:
-        nixpkgs-stable.lib.nixosSystem {
+        nixpkgs-unstable.lib.nixosSystem {
           inherit system;
 
           specialArgs = {
