@@ -1,4 +1,5 @@
 {
+  pkgs,
   lib,
   ...
 }:
@@ -16,6 +17,8 @@
   ];
 
   nix = {
+    package = pkgs.lixPackageSets.stable.lix;
+
     gc = {
       automatic = true;
       dates = "weekly";
@@ -43,5 +46,5 @@
     allowedTCPPorts = lib.mkDefault [ 22 ];
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "27.05";
 }
