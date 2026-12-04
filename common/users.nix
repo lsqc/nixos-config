@@ -15,6 +15,7 @@ in
       "wheel"
       "networkmanager"
       "pcscd"
+      "dialout"
     ];
     openssh.authorizedKeys.keys = keys.${user.name};
     shell = lib.getExe pkgs.nushell;
