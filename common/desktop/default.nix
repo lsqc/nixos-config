@@ -14,6 +14,7 @@
     ./emoji.nix
     ./emulation.nix
     ./fonts.nix
+    ./dn42.nix
   ];
 
   nixpkgs.overlays = [
