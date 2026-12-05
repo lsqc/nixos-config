@@ -62,7 +62,6 @@
       keepassxc
 
       openscad
-      discordo
 
       telegram-desktop
       signal-desktop
