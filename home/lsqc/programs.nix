@@ -63,6 +63,7 @@ let
     jameica
     ghidra
     kicad
+    mumble
   ];
 in
 {
