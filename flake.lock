@@ -699,11 +699,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1796681257,
-        "narHash": "sha256-TQ2X3bx4VUxvpsN+uYByT1I/v1UQ5sVFn5eFZUEM6gQ=",
+        "lastModified": 1796807329,
+        "narHash": "sha256-aNVg9M2zNEn7zVou56pMEfauSO0iAmoFqAPnrDCnb2A=",
         "ref": "trunk",
-        "rev": "cfbe7aae330cc1b9c2cd22c572b04dd431e67a0e",
-        "revCount": 64,
+        "rev": "835d7e584df3a0e03be7c402d37a2f0f1b15c50e",
+        "revCount": 66,
         "type": "git",
         "url": "https://git.nya.vodka/lsqc/yuuri-nix"
       },
