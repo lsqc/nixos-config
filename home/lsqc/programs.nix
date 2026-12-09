@@ -64,6 +64,7 @@ let
     ghidra
     kicad
     mumble
+    wireshark
   ];
 in
 {
