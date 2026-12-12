@@ -149,6 +149,11 @@ in
                     name = "Jellyfin";
                     url = "https://jellyfin.yuuri.nya.vodka";
                   }
+                  {
+                    name = "ntfy";
+                    url = "${inputs.yuuri-nix.nixosConfigurations.monitoring.config.services.ntfy-sh.settings.base-url
+                    }";
+                  }
                 ];
               }
               {
