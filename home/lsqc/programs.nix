@@ -49,6 +49,7 @@ let
     fpc
     pv
     minicom
+    unzip
   ];
 
   graphical-stuff = with pkgs; [
