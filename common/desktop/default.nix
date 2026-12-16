@@ -36,6 +36,7 @@
   programs = {
     nix-ld.enable = true;
     seahorse.enable = true;
+    wireshark.enable = true;
 
     gnupg.agent = {
       enable = true;

@@ -16,6 +16,7 @@ in
       "networkmanager"
       "pcscd"
       "dialout"
+      "wireshark"
     ];
     openssh.authorizedKeys.keys = keys.${user.name};
     shell = lib.getExe pkgs.nushell;
