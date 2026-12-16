@@ -50,6 +50,7 @@ let
     pv
     minicom
     unzip
+    zip
   ];
 
   graphical-stuff = with pkgs; [
