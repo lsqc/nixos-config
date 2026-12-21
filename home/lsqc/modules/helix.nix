@@ -30,6 +30,10 @@ in
 
       editor = {
 
+        file-picker = {
+          hidden = false;
+        };
+
         mouse = false;
 
         true-color = true;
@@ -55,6 +59,24 @@ in
 
         statusline = {
           separator = "|";
+          left = [
+            "mode"
+            "spinner"
+            "file-name"
+          ];
+          right = [
+            "diagnostics"
+            "selections"
+            "position"
+            "file-encoding"
+            "file-line-ending"
+            "file-type"
+          ];
+          mode = {
+            normal = "N";
+            insert = "I";
+            select = "S";
+          };
         };
         indent-guides = {
           render = true;
@@ -206,10 +228,11 @@ in
       custom = {
         "inherits" = "fleet_dark";
         "ui.background" = {
-          bg = "#000000";
+          # bg = "#000000";
         };
         "ui.linenr.selected" = {
-          fg = "#00ff95";
+          fg = "#f8ff33";
+          # fg = "#f51b65";
           modifiers = [ "bold" ];
         };
         # diagnostics
@@ -244,22 +267,24 @@ in
           };
         };
         "ui.virtual.indent-guide" = {
-          fg = "#32a852";
+          fg = "#999999";
+          # fg = "#32a852";
         };
 
         # statusline
         "ui.statusline.normal" = {
           fg = "#ffffff";
-          bg = "#a245ff";
-          modifiers = [ "bold" ];
+          bg = "#6c6c6c";
         };
         "ui.statusline.insert" = {
           fg = "#ffffff";
-          bg = "#6b10cc";
+          bg = "#00c458";
+          modifiers = [ "bold" ];
         };
         "ui.statusline.select" = {
           fg = "#ffffff";
-          bg = "#cc10aa";
+          bg = "#ff6b2b";
+          modifiers = [ "italic" ];
         };
         "ui.statusline.inactive" = {
           fg = "#ffffff";
