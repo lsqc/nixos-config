@@ -68,6 +68,7 @@
         "antlia"
         "t420"
         "t430"
+        "t400"
       ];
       unstable = import nixpkgs-unstable { inherit system; };
       # stable = import nixpkgs-stable { inherit system; };
