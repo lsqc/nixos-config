@@ -10,7 +10,7 @@ let
     owner = "lsqc";
     repo = "malevich";
     rev = "master";
-    sha256 = "1+Skj7d6Czl7I6XhUgZNfGH6po0/o3WvLmRbmm9UsLI=";
+    sha256 = "Z4eYhL/LW9Ll1d06JkD1eRQyhbaIHo7368AmZx0Qc4E=";
   };
 in
 {
