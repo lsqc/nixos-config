@@ -25,6 +25,7 @@
 
   programs.nix-ld.enable = true;
 
+  users.users.lsqc.initialHashedPassword = "$y$j9T$BY38.ZmcmHCIzKGSZX1IU.$ssB66xYAHHVmjUdgU1FcUdbieooIs398aCuc/UZL0L/";
   networking = {
     hostName = "t400";
     networkmanager.enable = true;

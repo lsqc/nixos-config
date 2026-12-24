@@ -8,7 +8,8 @@
 }:
 
 let
-  terminal = if (config.host == "t420" || config.host == "t430") then "alacritty" else "ghostty";
+  t = with config; (host == "t430" || host == "t420" || host == "t400");
+  terminal = if t then "alacritty" else "ghostty";
   screens = {
     main = {
       center = "Samsung Electric Company LC34G55T HNTX202231";
@@ -98,7 +99,7 @@ in
 
         "${screens.twinkpad.external}" = {
           scale = 1;
-          focus-at-startup = (config.host == "t420" || config.host == "t430");
+          focus-at-startup = t;
           position = {
             x = 1600;
             y = 0;

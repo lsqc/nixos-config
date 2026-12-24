@@ -1,4 +1,9 @@
 {
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-uuid/abf86d98-dd5f-473f-9e3d-6aa3177f6999";
+    fsType = "ext4";
+  };
+
   disko.devices = {
     disk = {
       main = {
@@ -11,14 +16,14 @@
               size = "1M";
               type = "EF02";
             };
-            boot = {
-              size = "1G";
-              content = {
-                type = "filesystem";
-                format = "ext4";
-                mountpoint = "/boot";
-              };
-            };
+            # boot = {
+            #   size = "1G";
+            #   content = {
+            #     type = "filesystem";
+            #     format = "ext4";
+            #     mountpoint = "/boot";
+            #   };
+            # };
             luks = {
               size = "100%";
               content = {
