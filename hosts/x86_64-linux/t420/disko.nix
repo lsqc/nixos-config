@@ -11,7 +11,6 @@
               name = "boot";
               start = "1M";
               end = "500M";
-              bootable = true;
               content = {
                 type = "filesystem";
                 format = "vfat";
