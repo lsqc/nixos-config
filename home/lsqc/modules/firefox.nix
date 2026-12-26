@@ -130,6 +130,10 @@ in
                     name = "map";
                     url = "https://map.dn42";
                   }
+                  {
+                    name = "kioubit toolbox";
+                    url = "https://dn42.g-load.eu/toolbox/";
+                  }
                 ];
               }
               {
