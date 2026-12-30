@@ -19,6 +19,7 @@
     ./tailscale.nix
     ./tor.nix
     ./yubikey-touch-detector.nix
+    ./40c3-wifi.nix
   ];
 
   services.resolved.enable = lib.mkForce false;
